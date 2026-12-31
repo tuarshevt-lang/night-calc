@@ -39,9 +39,60 @@
         #070b14;
       color: #f1f5f9;
     }
+
+    .time-field {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-height: 52px;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(7, 11, 20, 0.92);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .time-field:focus-within {
+      border-color: #818cf8;
+      box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.2);
+    }
+
+    input[type="time"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      min-height: 50px;
+      padding: 0.75rem 3rem 0.75rem 1rem;
+      background: transparent;
+      border: 0;
+      color: #f8fafc;
+      font-size: 1rem;
+      font-weight: 500;
+      line-height: 1.25;
+      text-align: left;
+      outline: none;
+    }
+
+    input[type="time"]::-webkit-date-and-time-value {
+      text-align: left;
+    }
+
     input[type="time"]::-webkit-calendar-picker-indicator {
-      filter: invert(0.85);
+      opacity: 0;
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
       cursor: pointer;
+    }
+
+    .time-badge {
+      pointer-events: none;
+      position: absolute;
+      right: 0.875rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #94a3b8;
     }
   </style>
 </head>
@@ -49,3 +100,181 @@
   <div class="mx-auto max-w-2xl px-4 py-10 sm:py-14">
     <header class="mb-8 text-center">
       <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-indigo-400/20 bg-indigo-500/10 px-3.5 py-1 text-xs font-medium text-indigo-300">
+        <span>☾</span>
+        <span>Ночной расчёт</span>
+      </div>
+      <h1 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+        Калькулятор середины и последней трети ночи
+      </h1>
+      <p class="mt-2 text-sm text-slate-400 sm:text-base">
+        Выберите время Магриба и Фаджра — расчёт обновится автоматически.
+      </p>
+    </header>
+
+    <section class="rounded-2xl border border-white/10 bg-twilight-900/80 p-5 shadow-2xl backdrop-blur sm:p-6">
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div>
+          <label for="sunset" class="mb-2 block text-sm font-medium text-slate-300">
+            Магриб (закат)
+          </label>
+          <div class="time-field">
+            <input id="sunset" type="time" aria-label="Магриб (закат)" />
+            <span id="sunsetBadge" class="time-badge">ЧЧ:ММ</span>
+          </div>
+        </div>
+        <div>
+          <label for="dawn" class="mb-2 block text-sm font-medium text-slate-300">
+            Фаджр (утренняя заря)
+          </label>
+          <div class="time-field">
+            <input id="dawn" type="time" aria-label="Фаджр (утренняя заря)" />
+            <span id="dawnBadge" class="time-badge">ЧЧ:ММ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 flex items-center justify-between gap-3">
+        <span id="hint" class="text-xs text-slate-400">
+          Нажмите на поле, чтобы выбрать время.
+        </span>
+        <button
+          id="clearBtn"
+          type="button"
+          class="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:bg-white/10 hover:text-white"
+        >
+          Очистить
+        </button>
+      </div>
+    </section>
+
+    <div
+      id="emptyState"
+      class="mt-6 rounded-2xl border border-dashed border-white/15 bg-twilight-900/40 px-6 py-10 text-center text-sm text-slate-400"
+    >
+      Выберите Магриб (закат) и Фаджр (утреннюю зарю) выше, чтобы увидеть длину ночи, середину и Тахаджуд (последнюю треть ночи).
+    </div>
+
+    <section id="resultsSection" class="mt-6 hidden space-y-4">
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div class="rounded-2xl border border-emerald-400/20 bg-twilight-900/80 p-5">
+          <div class="text-xs font-medium uppercase tracking-wider text-emerald-300/80">
+            Длина ночи
+          </div>
+          <div id="durationVal" class="mt-2 text-2xl font-bold text-emerald-300">
+            —
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-indigo-400/25 bg-twilight-900/80 p-5">
+          <div class="text-xs font-medium uppercase tracking-wider text-indigo-300/80">
+            Середина ночи
+          </div>
+          <div id="midnightVal" class="mt-2 text-2xl font-bold text-indigo-300">
+            —
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-purple-400/25 bg-twilight-900/80 p-5">
+          <div class="text-xs font-medium uppercase tracking-wider text-purple-300/80">
+            Тахаджуд (последняя треть ночи)
+          </div>
+          <div id="lastThirdVal" class="mt-2 text-2xl font-bold text-purple-300">
+            —
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-white/10 bg-twilight-900/75 p-5 sm:p-6">
+        <h2 class="mb-3 text-sm font-semibold uppercase tracking-wider text-slate-300">
+          Пошаговый расчёт
+        </h2>
+        <div id="steps" class="space-y-2 text-sm text-slate-300"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const DAY_MINUTES = 24 * 60;
+    const sunsetEl = document.getElementById('sunset');
+    const dawnEl = document.getElementById('dawn');
+    const sunsetBadge = document.getElementById('sunsetBadge');
+    const dawnBadge = document.getElementById('dawnBadge');
+    const clearBtn = document.getElementById('clearBtn');
+    const hintEl = document.getElementById('hint');
+    const emptyState = document.getElementById('emptyState');
+    const resultsSection = document.getElementById('resultsSection');
+
+    const durationVal = document.getElementById('durationVal');
+    const midnightVal = document.getElementById('midnightVal');
+    const lastThirdVal = document.getElementById('lastThirdVal');
+    const stepsEl = document.getElementById('steps');
+
+    function parseMinutes(val) {
+      if (!val || !val.includes(':')) return null;
+      const [h, m] = val.split(':').map(Number);
+      if (Number.isNaN(h) || Number.isNaN(m)) return null;
+      return h * 60 + m;
+    }
+
+    function fmtClock(minutes) {
+      const norm = ((Math.round(minutes) % DAY_MINUTES) + DAY_MINUTES) % DAY_MINUTES;
+      return `${String(Math.floor(norm / 60)).padStart(2, '0')}:${String(norm % 60).padStart(2, '0')}`;
+    }
+
+    function fmtDuration(minutes) {
+      const total = Math.round(minutes);
+      return `${Math.floor(total / 60)} ч ${total % 60} мин`;
+    }
+
+    function syncBadges() {
+      sunsetBadge.textContent = sunsetEl.value ? '✓' : 'ЧЧ:ММ';
+      dawnBadge.textContent = dawnEl.value ? '✓' : 'ЧЧ:ММ';
+    }
+
+    function render() {
+      syncBadges();
+      const sunsetMin = parseMinutes(sunsetEl.value);
+      const dawnMin = parseMinutes(dawnEl.value);
+
+      if (sunsetMin === null || dawnMin === null) {
+        emptyState.classList.remove('hidden');
+        resultsSection.classList.add('hidden');
+        hintEl.textContent = 'Нажмите на поле, чтобы выбрать время.';
+        return;
+      }
+
+      let nightMin = dawnMin - sunsetMin;
+      if (nightMin <= 0) nightMin += DAY_MINUTES;
+
+      const halfMin = nightMin / 2;
+      const thirdMin = nightMin / 3;
+      const midnightClock = fmtClock(sunsetMin + halfMin);
+      const lastThirdClock = fmtClock(sunsetMin + nightMin - thirdMin);
+
+      emptyState.classList.add('hidden');
+      resultsSection.classList.remove('hidden');
+      hintEl.textContent = `Расчёт для ${sunsetEl.value} → ${dawnEl.value}`;
+
+      durationVal.textContent = fmtDuration(nightMin);
+      midnightVal.textContent = midnightClock;
+      lastThirdVal.textContent = lastThirdClock;
+
+      stepsEl.innerHTML = `
+        <p>1. <strong>Длина ночи:</strong> ${fmtDuration(nightMin)} (${Math.round(nightMin)} мин).</p>
+        <p>2. <strong>Середина ночи:</strong> ${sunsetEl.value} + ${fmtDuration(halfMin)} = <span class="font-semibold text-indigo-300">${midnightClock}</span>.</p>
+        <p>3. <strong>Тахаджуд (последняя треть ночи):</strong> ${dawnEl.value} − ${fmtDuration(thirdMin)} = <span class="font-semibold text-purple-300">${lastThirdClock}</span> (до Фаджра в ${dawnEl.value}).</p>
+      `;
+    }
+
+    sunsetEl.addEventListener('input', render);
+    dawnEl.addEventListener('input', render);
+    clearBtn.addEventListener('click', () => {
+      sunsetEl.value = '';
+      dawnEl.value = '';
+      render();
+    });
+
+    syncBadges();
+  </script>
+</body>
+</html>
