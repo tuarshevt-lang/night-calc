@@ -182,27 +182,48 @@
       position: relative;
       width: 100%;
       min-width: 0;
+      height: 48px;
       overflow: hidden;
       border-radius: 14px;
       border: 1px solid var(--border);
       background: rgba(0, 0, 0, 0.24);
+      display: flex;
+      align-items: center;
     }
 
     .time-box input[type="time"] {
+      -webkit-appearance: none;
+      appearance: none;
       width: 100%;
       min-width: 0;
-      max-width: 100%;
-      height: 46px;
+      height: 100%;
       padding: 0 12px;
+      margin: 0;
       border: 0;
       background: transparent;
       color: var(--text);
       color-scheme: dark;
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 600;
+      line-height: 1;
+      text-align: left;
       font-variant-numeric: tabular-nums;
       outline: none;
-      display: block;
+      display: flex;
+      align-items: center;
+    }
+
+    .time-box input[type="time"]::-webkit-datetime-edit,
+    .time-box input[type="time"]::-webkit-datetime-edit-fields-wrapper {
+      display: flex;
+      align-items: center;
+      padding: 0;
+    }
+
+    .time-box input[type="time"]::-webkit-calendar-picker-indicator {
+      opacity: 0.65;
+      margin-left: auto;
+      padding: 0;
     }
 
     .arc-card {
@@ -440,7 +461,7 @@
       </div>
       <div class="row">
         <span class="name">До Фаджра</span>
-        <span class="val" id="toFajrText">До Фаджра: 3 ч 50 мин</span>
+        <span class="val" id="toFajrText">3ч 50м</span>
       </div>
     </section>
   </main>
@@ -522,16 +543,16 @@
       const midnight = maghrib + halfNight;
       const tahajjud = maghrib + (nightMin * 2) / 3;
 
+      const thirdCompact = formatDurationCompact(thirdNight);
+
       nightLengthEl.textContent = formatDurationCompact(nightMin);
       midnightTimeEl.textContent = formatHM(midnight);
       tahajjudTimeEl.textContent = formatHM(tahajjud);
 
-      const untilFajr = formatUntilFajr(thirdNight);
-      tahajjudSubEl.textContent = untilFajr;
-      toFajrTextEl.textContent = untilFajr;
-
+      tahajjudSubEl.textContent = formatUntilFajr(thirdNight);
       intervalTextEl.textContent = `${formatHM(maghrib)} → ${formatHM(fajr)}`;
-      thirdTextEl.textContent = formatDurationCompact(thirdNight);
+      thirdTextEl.textContent = thirdCompact;
+      toFajrTextEl.textContent = thirdCompact;
 
       arcNight.setAttribute('d', arcPath(160, 152, 132, 0, 1));
       arcTahajjud.setAttribute('d', arcPath(160, 152, 132, 2 / 3, 1));
