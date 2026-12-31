@@ -4,311 +4,82 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Калькулятор середины и последней трети ночи</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            twilight: {
+              950: '#070b14',
+              900: '#0f172a',
+              850: '#162038',
+              800: '#1e2b4a',
+              700: '#2d3f6b',
+            },
+          },
+        },
+      },
+    };
+  </script>
   <style>
-    :root {
-      --bg-1: #0b1021;
-      --bg-2: #161f3d;
-      --card: rgba(23, 33, 64, 0.85);
-      --border: rgba(255, 255, 255, 0.12);
-      --text: #f3f5fc;
-      --muted: #a6b0cf;
-      --accent: #7aa2ff;
-      --accent-2: #c49bff;
-      --ok: #7ce0b3;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
     body {
-      margin: 0;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(99, 102, 241, 0.22), transparent 55%),
+        radial-gradient(circle at 85% 15%, rgba(168, 85, 247, 0.14), transparent 45%),
+        #070b14;
+      color: #f1f5f9;
       min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      color: var(--text);
-      background: radial-gradient(circle at top, var(--bg-2), var(--bg-1) 70%);
-      display: flex;
-      justify-content: center;
-      padding: 24px 16px 48px;
     }
-
-    .app {
-      width: 100%;
-      max-width: 560px;
-    }
-
-    h1 {
-      margin: 0 0 8px;
-      font-size: 1.55rem;
-      line-height: 1.25;
-    }
-
-    .subtitle {
-      margin: 0 0 22px;
-      color: var(--muted);
-      font-size: 0.95rem;
-      line-height: 1.45;
-    }
-
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-      backdrop-filter: blur(10px);
-    }
-
-    .inputs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
-    @media (max-width: 480px) {
-      .inputs {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    label {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    input[type="time"] {
-      width: 100%;
-      padding: 12px 14px;
-      font-size: 1.1rem;
-      color: var(--text);
-      background: rgba(10, 15, 32, 0.85);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      outline: none;
-    }
-
-    input[type="time"]:focus {
-      border-color: var(--accent);
-    }
-
-    .actions {
-      margin-top: 12px;
-      display: flex;
-      justify-content: flex-end;
-    }
-
-    button.clear {
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 12px;
-      font-size: 0.85rem;
+    input[type="time"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.85);
       cursor: pointer;
-    }
-
-    button.clear:hover {
-      color: var(--text);
-      border-color: rgba(255, 255, 255, 0.28);
-    }
-
-    .placeholder {
-      margin-top: 18px;
-      padding: 18px;
-      border-radius: 14px;
-      border: 1px dashed var(--border);
-      color: var(--muted);
-      text-align: center;
-      font-size: 0.95rem;
-    }
-
-    .results {
-      margin-top: 18px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
-    @media (max-width: 520px) {
-      .results {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .card {
-      background: rgba(13, 20, 42, 0.72);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-    }
-
-    .card-label {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .card-value {
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: var(--ok);
-    }
-
-    .card-value.accent {
-      color: var(--accent);
-    }
-
-    .card-value.accent-2 {
-      color: var(--accent-2);
-    }
-
-    .breakdown {
-      margin-top: 16px;
-      padding: 14px 16px;
-      border-radius: 14px;
-      background: rgba(10, 15, 32, 0.55);
-      border: 1px solid var(--border);
-      font-size: 0.9rem;
-      line-height: 1.6;
-      color: var(--muted);
-    }
-
-    .breakdown strong {
-      color: var(--text);
-    }
-
-    .hidden {
-      display: none;
     }
   </style>
 </head>
-<body>
-  <main class="app">
-    <h1>Калькулятор ночи</h1>
-    <p class="subtitle">
-      Выберите время заката и утренней зари — калькулятор сам вычислит длину ночи, её середину и начало последней трети.
-    </p>
-
-    <section class="panel">
-      <div class="inputs">
-        <label>
-          Закат
-          <input id="sunset" type="time" />
-        </label>
-        <label>
-          Утренняя заря
-          <input id="dawn" type="time" />
-        </label>
+<body class="antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+  <div class="mx-auto max-w-2xl px-4 py-10 sm:py-14">
+    <!-- Заголовок -->
+    <header class="mb-8 text-center">
+      <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-indigo-400/20 bg-indigo-500/10 px-3.5 py-1 text-xs font-medium text-indigo-300">
+        <span>☾</span>
+        <span>Ночной расчёт</span>
       </div>
+      <h1 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+        Калькулятор середины и последней трети ночи
+      </h1>
+      <p class="mt-2 text-sm text-slate-400 sm:text-base">
+        Выберите время заката и утренней зари — расчёт обновится автоматически.
+      </p>
+    </header>
 
-      <div class="actions">
-        <button id="clearBtn" class="clear" type="button">Очистить</button>
-      </div>
-
-      <div id="placeholder" class="placeholder">
-        Выберите оба времени выше, чтобы увидеть расчёт.
-      </div>
-
-      <div id="resultsBlock" class="hidden">
-        <div class="results">
-          <div class="card">
-            <div class="card-label">Длина ночи</div>
-            <div id="duration" class="card-value">—</div>
-          </div>
-          <div class="card">
-            <div class="card-label">Середина ночи</div>
-            <div id="midnight" class="card-value accent">—</div>
-          </div>
-          <div class="card">
-            <div class="card-label">Последняя треть</div>
-            <div id="lastThird" class="card-value accent-2">—</div>
-          </div>
+    <!-- Форма ввода -->
+    <section class="rounded-2xl border border-white/10 bg-twilight-900/80 p-5 shadow-2xl backdrop-blur sm:p-6">
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div>
+          <label for="sunset" class="mb-2 block text-sm font-medium text-slate-300">
+            Время заката
+          </label>
+          <input
+            id="sunset"
+            type="time"
+            class="w-full rounded-xl border border-white/10 bg-twilight-950/90 px-4 py-3 text-base font-medium text-white outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/20"
+          />
         </div>
-
-        <div id="breakdown" class="breakdown"></div>
+        <div>
+          <label for="dawn" class="mb-2 block text-sm font-medium text-slate-300">
+            Время утренней зари
+          </label>
+          <input
+            id="dawn"
+            type="time"
+            class="w-full rounded-xl border border-white/10 bg-twilight-950/90 px-4 py-3 text-base font-medium text-white outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/20"
+          />
+        </div>
       </div>
-    </section>
-  </main>
-
-  <script>
-    const sunsetInput = document.getElementById("sunset");
-    const dawnInput = document.getElementById("dawn");
-    const clearBtn = document.getElementById("clearBtn");
-    const placeholder = document.getElementById("placeholder");
-    const resultsBlock = document.getElementById("resultsBlock");
-
-    const durationEl = document.getElementById("duration");
-    const midnightEl = document.getElementById("midnight");
-    const lastThirdEl = document.getElementById("lastThird");
-    const breakdownEl = document.getElementById("breakdown");
-
-    const DAY_MINUTES = 24 * 60;
-
-    function parseTimeToMinutes(value) {
-      if (!value || !value.includes(":")) return null;
-      const [h, m] = value.split(":").map(Number);
-      if (Number.isNaN(h) || Number.isNaN(m)) return null;
-      return h * 60 + m;
-    }
-
-    function formatClock(totalMinutes) {
-      const normalized = ((Math.round(totalMinutes) % DAY_MINUTES) + DAY_MINUTES) % DAY_MINUTES;
-      const h = String(Math.floor(normalized / 60)).padStart(2, "0");
-      const m = String(normalized % 60).padStart(2, "0");
-      return `${h}:${m}`;
-    }
-
-    function formatDuration(minutes) {
-      const rounded = Math.round(minutes);
-      const h = Math.floor(rounded / 60);
-      const m = rounded % 60;
-      return `${h} ч ${m} мин`;
-    }
-
-    function calculate() {
-      const sunsetMin = parseTimeToMinutes(sunsetInput.value);
-      const dawnMin = parseTimeToMinutes(dawnInput.value);
-
-      if (sunsetMin === null || dawnMin === null) {
-        placeholder.classList.remove("hidden");
-        resultsBlock.classList.add("hidden");
-        return;
-      }
-
-      let nightMinutes = dawnMin - sunsetMin;
-      if (nightMinutes <= 0) {
-        nightMinutes += DAY_MINUTES;
-      }
-
-      const halfNight = nightMinutes / 2;
-      const thirdNight = nightMinutes / 3;
-
-      const midnightClock = formatClock(sunsetMin + halfNight);
-      const lastThirdClock = formatClock(sunsetMin + nightMinutes - thirdNight);
-
-      placeholder.classList.add("hidden");
-      resultsBlock.classList.remove("hidden");
-
-      durationEl.textContent = formatDuration(nightMinutes);
-      midnightEl.textContent = midnightClock;
-      lastThirdEl.textContent = lastThirdClock;
-
-      breakdownEl.innerHTML = `
-        <div><strong>Общая длина ночи:</strong> ${formatDuration(nightMinutes)} (${Math.round(nightMinutes)} мин)</div>
-        <div><strong>Половина ночи:</strong> ${formatDuration(halfNight)} → середина в <strong>${midnightClock}</strong></div>
-        <div><strong>Одна треть ночи:</strong> ${formatDuration(thirdNight)} → последняя треть с <strong>${lastThirdClock}</strong> до ${dawnInput.value}</div>
-      `;
-    }
-
-    sunsetInput.addEventListener("input", calculate);
-    dawnInput.addEventListener("input", calculate);
-    clearBtn.addEventListener("click", () => {
-      sunsetInput.value = "";
-      dawnInput.value = "";
-      calculate();
-    });
-  </script>
-</body>
-</html>
