@@ -2,279 +2,542 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Калькулятор середины и последней трети ночи</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-          },
-          colors: {
-            twilight: {
-              950: '#070b14',
-              900: '#0f172a',
-              850: '#162038',
-              800: '#1e2b4a',
-              700: '#2d3f6b',
-            },
-          },
-        },
-      },
-    };
-  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Калькулятор ночи</title>
   <style>
+    :root,
+    [data-theme="emerald"] {
+      --bg: #071410;
+      --bg-grad: radial-gradient(circle at 50% 0%, #113026 0%, #071410 68%);
+      --card: rgba(13, 33, 27, 0.88);
+      --card-inner: rgba(7, 20, 16, 0.65);
+      --border: rgba(212, 175, 55, 0.22);
+      --text: #f3f0e6;
+      --muted: #8ea89d;
+      --accent: #38b08a;
+      --accent-soft: rgba(56, 176, 138, 0.16);
+      --gold: #e5be58;
+      --gold-soft: rgba(229, 190, 88, 0.16);
+      --arc-bg: rgba(255, 255, 255, 0.08);
+      --arc-seg1: #236e58;
+      --arc-seg2: #38b08a;
+      --arc-seg3: #e5be58;
+      --star: rgba(243, 240, 230, 0.55);
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-theme="sapphire"] {
+      --bg: #06101f;
+      --bg-grad: radial-gradient(circle at 50% 0%, #102a52 0%, #06101f 68%);
+      --card: rgba(11, 27, 50, 0.88);
+      --card-inner: rgba(6, 16, 31, 0.68);
+      --border: rgba(118, 178, 255, 0.24);
+      --text: #eef4ff;
+      --muted: #8ca8cf;
+      --accent: #4f9cff;
+      --accent-soft: rgba(79, 156, 255, 0.16);
+      --gold: #8fd3ff;
+      --gold-soft: rgba(143, 211, 255, 0.16);
+      --arc-bg: rgba(255, 255, 255, 0.09);
+      --arc-seg1: #24579a;
+      --arc-seg2: #4f9cff;
+      --arc-seg3: #9be0ff;
+      --star: rgba(220, 238, 255, 0.6);
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.48);
+    }
+
+    [data-theme="desert"] {
+      --bg: #140f0c;
+      --bg-grad: radial-gradient(circle at 50% 0%, #2e2017 0%, #140f0c 68%);
+      --card: rgba(34, 24, 18, 0.9);
+      --card-inner: rgba(18, 13, 10, 0.68);
+      --border: rgba(219, 166, 107, 0.24);
+      --text: #f7efe6;
+      --muted: #b59d88;
+      --accent: #d99b66;
+      --accent-soft: rgba(217, 155, 102, 0.16);
+      --gold: #f0c27b;
+      --gold-soft: rgba(240, 194, 123, 0.16);
+      --arc-bg: rgba(255, 245, 230, 0.09);
+      --arc-seg1: #7a5438;
+      --arc-seg2: #c98852;
+      --arc-seg3: #f0c27b;
+      --star: rgba(255, 235, 205, 0.55);
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     html, body {
       margin: 0;
       padding: 0;
-      min-height: 100dvh;
-      background:
-        radial-gradient(circle at 50% -10%, rgba(99, 102, 241, 0.24), transparent 55%),
-        radial-gradient(circle at 85% 15%, rgba(168, 85, 247, 0.16), transparent 45%),
-        #070b14;
-      color: #f1f5f9;
+      min-height: 100%;
+      background: var(--bg);
+      background-image: var(--bg-grad);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Inter, sans-serif;
     }
 
-    .time-field {
+    body {
+      display: flex;
+      justify-content: center;
+      padding: 16px 14px 36px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 440px;
+      position: relative;
+    }
+
+    /* Centered hero header like reference */
+    .hero {
+      position: relative;
+      text-align: center;
+      padding: 6px 40px 18px;
+      margin-bottom: 4px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--gold);
+      background: var(--card);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.2;
+      font-weight: 750;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .hero-sub {
+      margin: 8px auto 0;
+      max-width: 310px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    /* Palette button & compact swatches popover */
+    .palette-wrap {
+      position: absolute;
+      top: 4px;
+      right: 0;
+    }
+
+    .palette-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .palette-btn:active {
+      transform: scale(0.94);
+    }
+
+    .palette-popover {
+      position: absolute;
+      top: 46px;
+      right: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px) scale(0.96);
+      transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+      z-index: 20;
+    }
+
+    .palette-popover.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    .swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      padding: 0;
+      position: relative;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .swatch:active {
+      transform: scale(0.9);
+    }
+
+    .swatch.active {
+      border-color: #ffffff;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.22);
+    }
+
+    .swatch-emerald {
+      background: linear-gradient(135deg, #0d2b22 0%, #38b08a 55%, #e5be58 100%);
+    }
+
+    .swatch-sapphire {
+      background: linear-gradient(135deg, #0c2345 0%, #4f9cff 58%, #9be0ff 100%);
+    }
+
+    .swatch-desert {
+      background: linear-gradient(135deg, #261912 0%, #c98852 58%, #f0c27b 100%);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field:last-of-type {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .input-wrap {
       position: relative;
       display: flex;
       align-items: center;
-      min-height: 52px;
-      border-radius: 0.75rem;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(7, 11, 20, 0.92);
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .time-field:focus-within {
-      border-color: #818cf8;
-      box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.2);
     }
 
     input[type="time"] {
-      -webkit-appearance: none;
-      appearance: none;
       width: 100%;
-      min-height: 50px;
-      padding: 0.75rem 3rem 0.75rem 1rem;
-      background: transparent;
-      border: 0;
-      color: #f8fafc;
-      font-size: 1rem;
-      font-weight: 500;
-      line-height: 1.25;
-      text-align: left;
+      height: 48px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card-inner);
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 600;
+      padding: 0 14px;
       outline: none;
+      color-scheme: dark;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    input[type="time"]::-webkit-date-and-time-value {
-      text-align: left;
+    input[type="time"]:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px var(--gold-soft);
     }
 
-    input[type="time"]::-webkit-calendar-picker-indicator {
-      opacity: 0;
-      position: absolute;
-      right: 0;
-      top: 0;
-      width: 100%;
-      height: 100%;
+    .clear-row {
+      display: none;
+      justify-content: flex-end;
+      margin-top: 10px;
+    }
+
+    .clear-row.visible {
+      display: flex;
+    }
+
+    .clear-btn {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 10px;
       cursor: pointer;
     }
 
-    .time-badge {
-      pointer-events: none;
-      position: absolute;
-      right: 0.875rem;
-      font-size: 0.75rem;
+    .clear-btn:active {
+      color: var(--text);
+      border-color: var(--gold);
+    }
+
+    /* Arc block */
+    .arc-card {
+      padding: 16px 12px 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .arc-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .svg-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      fill: var(--muted);
+      text-anchor: middle;
+    }
+
+    .svg-label-accent {
+      fill: var(--accent);
+    }
+
+    .svg-label-gold {
+      fill: var(--gold);
+    }
+
+    .svg-time {
+      font-size: 13px;
+      font-weight: 700;
+      fill: var(--text);
+      text-anchor: middle;
+    }
+
+    .svg-time-accent {
+      fill: var(--accent);
+    }
+
+    .svg-time-gold {
+      fill: var(--gold);
+    }
+
+    .svg-center-caption {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      fill: var(--muted);
+      text-anchor: middle;
+      text-transform: uppercase;
+    }
+
+    .svg-center-value {
+      font-size: 22px;
+      font-weight: 750;
+      fill: var(--text);
+      text-anchor: middle;
+      letter-spacing: -0.02em;
+    }
+
+    /* Result tiles */
+    .results {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .results.visible {
+      display: flex;
+    }
+
+    .tile {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 14px;
+      text-align: center;
+    }
+
+    .tile-gold {
+      background: var(--gold-soft);
+      border-color: rgba(229, 190, 88, 0.35);
+    }
+
+    .tile-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .tile-gold .tile-title {
+      color: var(--gold);
+    }
+
+    .tile-value {
+      font-size: 22px;
+      font-weight: 750;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .tile-accent .tile-value {
+      color: var(--accent);
+    }
+
+    .tile-gold .tile-value {
+      color: var(--gold);
+    }
+
+    .tile-sub {
+      margin-top: 4px;
+      font-size: 12.5px;
       font-weight: 500;
-      color: #94a3b8;
+      color: var(--muted);
+    }
+
+    .tile-sub strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Breakdown */
+    .steps {
+      display: none;
+      margin: 12px 2px 0;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .steps.visible {
+      display: block;
+    }
+
+    .steps ol {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .steps li {
+      margin-bottom: 4px;
+    }
+
+    .steps li:last-child {
+      margin-bottom: 0;
+    }
+
+    .steps strong {
+      color: var(--text);
+      font-weight: 600;
     }
   </style>
 </head>
-<body class="antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
-  <div class="mx-auto max-w-2xl px-4 py-10 sm:py-14">
-    <header class="mb-8 text-center">
-      <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-indigo-400/20 bg-indigo-500/10 px-3.5 py-1 text-xs font-medium text-indigo-300">
-        <span>☾</span>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div class="palette-wrap">
+        <button class="palette-btn" id="paletteBtn" type="button" aria-label="Выбрать цвет">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8Z"/>
+            <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/>
+            <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/>
+            <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/>
+            <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/>
+          </svg>
+        </button>
+        <div class="palette-popover" id="palettePopover" role="menu">
+          <button class="swatch swatch-emerald" data-set-theme="emerald" type="button" aria-label="Изумруд и золото"></button>
+          <button class="swatch swatch-sapphire" data-set-theme="sapphire" type="button" aria-label="Голубой сапфир"></button>
+          <button class="swatch swatch-desert" data-set-theme="desert" type="button" aria-label="Ночная пустыня"></button>
+        </div>
+      </div>
+
+      <div class="hero-badge">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
+        </svg>
         <span>Ночной расчёт</span>
       </div>
-      <h1 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-        Калькулятор середины и последней трети ночи
-      </h1>
-      <p class="mt-2 text-sm text-slate-400 sm:text-base">
-        Выберите время Магриба и Фаджра — расчёт обновится автоматически.
-      </p>
+      <h1>Калькулятор середины и последней трети ночи</h1>
+      <p class="hero-sub">Выберите время Фаджра и Магриба — расчёт обновится автоматически.</p>
     </header>
 
-    <section class="rounded-2xl border border-white/10 bg-twilight-900/80 p-5 shadow-2xl backdrop-blur sm:p-6">
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div>
-          <label for="sunset" class="mb-2 block text-sm font-medium text-slate-300">
-            Магриб (закат)
-          </label>
-          <div class="time-field">
-            <input id="sunset" type="time" aria-label="Магриб (закат)" />
-            <span id="sunsetBadge" class="time-badge">ЧЧ:ММ</span>
-          </div>
-        </div>
-        <div>
-          <label for="dawn" class="mb-2 block text-sm font-medium text-slate-300">
-            Фаджр (утренняя заря)
-          </label>
-          <div class="time-field">
-            <input id="dawn" type="time" aria-label="Фаджр (утренняя заря)" />
-            <span id="dawnBadge" class="time-badge">ЧЧ:ММ</span>
-          </div>
+    <section class="card">
+      <div class="field">
+        <label for="fajr">Фаджр (утренняя заря)</label>
+        <div class="input-wrap">
+          <input id="fajr" type="time" inputmode="numeric" />
         </div>
       </div>
-
-      <div class="mt-4 flex items-center justify-between gap-3">
-        <span id="hint" class="text-xs text-slate-400">
-          Нажмите на поле, чтобы выбрать время.
-        </span>
-        <button
-          id="clearBtn"
-          type="button"
-          class="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:bg-white/10 hover:text-white"
-        >
-          Очистить
-        </button>
+      <div class="field">
+        <label for="maghrib">Магриб (закат)</label>
+        <div class="input-wrap">
+          <input id="maghrib" type="time" inputmode="numeric" />
+        </div>
+      </div>
+      <div class="clear-row" id="clearRow">
+        <button class="clear-btn" id="clearBtn" type="button">Очистить</button>
       </div>
     </section>
 
-    <div
-      id="emptyState"
-      class="mt-6 rounded-2xl border border-dashed border-white/15 bg-twilight-900/40 px-6 py-10 text-center text-sm text-slate-400"
-    >
-      Выберите Магриб (закат) и Фаджр (утреннюю зарю) выше, чтобы увидеть длину ночи, середину и Тахаджуд (последнюю треть ночи).
-    </div>
+    <section class="card arc-card">
+      <svg class="arc-svg" viewBox="0 0 360 218" xmlns="http://www.w3.org/2000/svg" aria-label="Дуга ночи">
+        <!-- Subtle stars -->
+        <circle cx="48" cy="46" r="1.2" fill="var(--star)" opacity="0.55"/>
+        <circle cx="96" cy="24" r="1" fill="var(--star)" opacity="0.4"/>
+        <circle cx="268" cy="28" r="1.3" fill="var(--star)" opacity="0.5"/>
+        <circle cx="314" cy="52" r="1" fill="var(--star)" opacity="0.45"/>
+        <circle cx="138" cy="118" r="1" fill="var(--star)" opacity="0.35"/>
+        <circle cx="222" cy="114" r="1.1" fill="var(--star)" opacity="0.38"/>
+        <circle cx="180" cy="100" r="1" fill="var(--star)" opacity="0.28"/>
 
-    <section id="resultsSection" class="mt-6 hidden space-y-4">
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div class="rounded-2xl border border-emerald-400/20 bg-twilight-900/80 p-5">
-          <div class="text-xs font-medium uppercase tracking-wider text-emerald-300/80">
-            Длина ночи
-          </div>
-          <div id="durationVal" class="mt-2 text-2xl font-bold text-emerald-300">
-            —
-          </div>
-        </div>
+        <!-- Base arc track -->
+        <path d="M 60 172 A 120 120 0 0 1 300 172"
+              fill="none" stroke="var(--arc-bg)" stroke-width="14" stroke-linecap="round"/>
 
-        <div class="rounded-2xl border border-indigo-400/25 bg-twilight-900/80 p-5">
-          <div class="text-xs font-medium uppercase tracking-wider text-indigo-300/80">
-            Середина ночи
-          </div>
-          <div id="midnightVal" class="mt-2 text-2xl font-bold text-indigo-300">
-            —
-          </div>
-        </div>
+        <!-- Segment 1: 0° -> 60° (first third) -->
+        <path id="seg1" d="M 60 172 A 120 120 0 0 1 120 68.08"
+              fill="none" stroke="var(--arc-seg1)" stroke-width="11" stroke-linecap="round" opacity="0.35"/>
 
-        <div class="rounded-2xl border border-purple-400/25 bg-twilight-900/80 p-5">
-          <div class="text-xs font-medium uppercase tracking-wider text-purple-300/80">
-            Тахаджуд (последняя треть ночи)
-          </div>
-          <div id="lastThirdVal" class="mt-2 text-2xl font-bold text-purple-300">
-            —
-          </div>
-        </div>
-      </div>
+        <!-- Segment 2: 60° -> 120° (middle third) -->
+        <path id="seg2" d="M 120 68.08 A 120 120 0 0 1 240 68.08"
+              fill="none" stroke="var(--arc-seg2)" stroke-width="11" stroke-linecap="round" opacity="0.35"/>
 
-      <div class="rounded-2xl border border-white/10 bg-twilight-900/75 p-5 sm:p-6">
-        <h2 class="mb-3 text-sm font-semibold uppercase tracking-wider text-slate-300">
-          Пошаговый расчёт
-        </h2>
-        <div id="steps" class="space-y-2 text-sm text-slate-300"></div>
-      </div>
-    </section>
-  </div>
+        <!-- Segment 3: 120° -> 180° (last third / Tahajjud) -->
+        <path id="seg3" d="M 240 68.08 A 120 120 0 0 1 300 172"
+              fill="none" stroke="var(--arc-seg3)" stroke-width="12" stroke-linecap="round" opacity="0.35"/>
 
-  <script>
-    const DAY_MINUTES = 24 * 60;
-    const sunsetEl = document.getElementById('sunset');
-    const dawnEl = document.getElementById('dawn');
-    const sunsetBadge = document.getElementById('sunsetBadge');
-    const dawnBadge = document.getElementById('dawnBadge');
-    const clearBtn = document.getElementById('clearBtn');
-    const hintEl = document.getElementById('hint');
-    const emptyState = document.getElementById('emptyState');
-    const resultsSection = document.getElementById('resultsSection');
+        <!-- Midnight marker (top center: 180, 52) -->
+        <text class="svg-label svg-label-accent" x="180" y="21">Середина ночи</text>
+        <text class="svg-time svg-time-accent" id="arcMidTime" x="180" y="38">--:--</text>
+        <circle cx="180" cy="52" r="5.5" fill="var(--bg)" stroke="var(--accent)" stroke-width="3"/>
 
-    const durationVal = document.getElementById('durationVal');
-    const midnightVal = document.getElementById('midnightVal');
-    const lastThirdVal = document.getElementById('lastThirdVal');
-    const stepsEl = document.getElementById('steps');
-
-    function parseMinutes(val) {
-      if (!val || !val.includes(':')) return null;
-      const [h, m] = val.split(':').map(Number);
-      if (Number.isNaN(h) || Number.isNaN(m)) return null;
-      return h * 60 + m;
-    }
-
-    function fmtClock(minutes) {
-      const norm = ((Math.round(minutes) % DAY_MINUTES) + DAY_MINUTES) % DAY_MINUTES;
-      return `${String(Math.floor(norm / 60)).padStart(2, '0')}:${String(norm % 60).padStart(2, '0')}`;
-    }
-
-    function fmtDuration(minutes) {
-      const total = Math.round(minutes);
-      return `${Math.floor(total / 60)} ч ${total % 60} мин`;
-    }
-
-    function syncBadges() {
-      sunsetBadge.textContent = sunsetEl.value ? '✓' : 'ЧЧ:ММ';
-      dawnBadge.textContent = dawnEl.value ? '✓' : 'ЧЧ:ММ';
-    }
-
-    function render() {
-      syncBadges();
-      const sunsetMin = parseMinutes(sunsetEl.value);
-      const dawnMin = parseMinutes(dawnEl.value);
-
-      if (sunsetMin === null || dawnMin === null) {
-        emptyState.classList.remove('hidden');
-        resultsSection.classList.add('hidden');
-        hintEl.textContent = 'Нажмите на поле, чтобы выбрать время.';
-        return;
-      }
-
-      let nightMin = dawnMin - sunsetMin;
-      if (nightMin <= 0) nightMin += DAY_MINUTES;
-
-      const halfMin = nightMin / 2;
-      const thirdMin = nightMin / 3;
-      const midnightClock = fmtClock(sunsetMin + halfMin);
-      const lastThirdClock = fmtClock(sunsetMin + nightMin - thirdMin);
-
-      emptyState.classList.add('hidden');
-      resultsSection.classList.remove('hidden');
-      hintEl.textContent = `Расчёт для ${sunsetEl.value} → ${dawnEl.value}`;
-
-      durationVal.textContent = fmtDuration(nightMin);
-      midnightVal.textContent = midnightClock;
-      lastThirdVal.textContent = lastThirdClock;
-
-      stepsEl.innerHTML = `
-        <p>1. <strong>Длина ночи:</strong> ${fmtDuration(nightMin)} (${Math.round(nightMin)} мин).</p>
-        <p>2. <strong>Середина ночи:</strong> ${sunsetEl.value} + ${fmtDuration(halfMin)} = <span class="font-semibold text-indigo-300">${midnightClock}</span>.</p>
-        <p>3. <strong>Тахаджуд (последняя треть ночи):</strong> ${dawnEl.value} − ${fmtDuration(thirdMin)} = <span class="font-semibold text-purple-300">${lastThirdClock}</span> (до Фаджра в ${dawnEl.value}).</p>
-      `;
-    }
-
-    sunsetEl.addEventListener('input', render);
-    dawnEl.addEventListener('input', render);
-    clearBtn.addEventListener('click', () => {
-      sunsetEl.value = '';
-      dawnEl.value = '';
-      render();
-    });
-
-    syncBadges();
-  </script>
-</body>
-</html>
+        <!-- Tahajjud marker (120°: 240, 68.08) -->
+        <text class="svg-label svg-label-gold" x="292" y="45">Тахаджуд</text>
+        <text class="svg-time svg-time-gold" id="arcTahTime" x="292" y="62">--
