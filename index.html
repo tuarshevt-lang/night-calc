@@ -508,13 +508,13 @@
     <section class="card">
       <div class="inputs-grid">
         <div class="field">
-          <label for="fajr">Фаджр</label>
+          <label for="fajr">Фаджр (утренняя заря)</label>
           <div class="time-box">
             <input id="fajr" type="time" step="60" />
           </div>
         </div>
         <div class="field">
-          <label for="maghrib">Магриб</label>
+          <label for="maghrib">Магриб (закат)</label>
           <div class="time-box">
             <input id="maghrib" type="time" step="60" />
           </div>
@@ -590,7 +590,6 @@
         <div class="tile">
           <div class="tile-title">Длина ночи</div>
           <div class="tile-value" id="resDuration">—</div>
-          <div class="tile-sub">Интервал: <strong id="resInterval">—</strong></div>
         </div>
         <div class="tile tile-accent">
           <div class="tile-title">Середина ночи</div>
@@ -633,7 +632,6 @@
 
       const results = document.getElementById("results");
       const resDuration = document.getElementById("resDuration");
-      const resInterval = document.getElementById("resInterval");
       const resMid = document.getElementById("resMid");
       const resTah = document.getElementById("resTah");
       const resToFajr = document.getElementById("resToFajr");
@@ -754,7 +752,6 @@
         arcDuration.textContent = durStr;
 
         resDuration.textContent = durStr;
-        resInterval.textContent = `${magStr} → ${fajStr}`;
         resMid.textContent = midStr;
         resTah.textContent = tahStr;
         resToFajr.textContent = toFajrStr;
