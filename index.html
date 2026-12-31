@@ -340,12 +340,11 @@
     <header class="topbar">
       <div class="brand">Калькулятор ночи</div>
       <button class="palette-btn" id="paletteBtn" type="button" aria-label="Выбрать тему" aria-expanded="false">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 3a9 9 0 0 0 0 18h1.5a2.5 2.5 0 0 0 0-5H13a2 2 0 0 1-2-2 2 2 0 0 1 2-2h3a5 5 0 0 0 0-10z"/>
-          <circle cx="8.5" cy="10.5" r="1" fill="currentColor" stroke="none"/>
-          <circle cx="12" cy="7.5" r="1" fill="currentColor" stroke="none"/>
-          <circle cx="15.5" cy="8.5" r="1" fill="currentColor" stroke="none"/>
-          <circle cx="8.5" cy="14.5" r="1" fill="currentColor" stroke="none"/>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M13.5 2C7.7 2 3 6.5 3 12c0 5.5 4.7 10 10.5 10 1.4 0 2.5-1.1 2.5-2.5 0-.6-.2-1.2-.6-1.6-.4-.5-.6-1-.6-1.6 0-1.4 1.1-2.5 2.5-2.5H19c2.2 0 3-1.8 3-3.8C22 5.6 18.2 2 13.5 2Z"/>
+          <circle cx="8" cy="11.5" r="1.2" fill="currentColor" stroke="none"/>
+          <circle cx="11.5" cy="7.5" r="1.2" fill="currentColor" stroke="none"/>
+          <circle cx="16.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/>
         </svg>
       </button>
 
@@ -376,13 +375,13 @@
         <div class="field">
           <label for="maghrib">Магриб</label>
           <div class="time-box">
-            <input id="maghrib" type="time" value="17:45" step="60" />
+            <input id="maghrib" type="time" step="60" />
           </div>
         </div>
         <div class="field">
           <label for="fajr">Фаджр</label>
           <div class="time-box">
-            <input id="fajr" type="time" value="05:15" step="60" />
+            <input id="fajr" type="time" step="60" />
           </div>
         </div>
       </div>
@@ -415,6 +414,7 @@
             stroke="var(--arc-night)"
             stroke-width="10"
             stroke-linecap="round"
+            opacity="0"
           />
           <path
             id="arcTahajjud"
@@ -424,15 +424,16 @@
             stroke-width="10"
             stroke-linecap="round"
             filter="url(#glowSoft)"
+            opacity="0"
           />
 
-          <circle id="dotMid" cx="160" cy="20" r="5" fill="var(--text)" filter="url(#glowSoft)"/>
-          <circle id="dotTahajjud" cx="247" cy="54" r="5.5" fill="var(--accent)" filter="url(#glowSoft)"/>
+          <circle id="dotMid" cx="160" cy="20" r="5" fill="var(--text)" filter="url(#glowSoft)" opacity="0"/>
+          <circle id="dotTahajjud" cx="247" cy="54" r="5.5" fill="var(--accent)" filter="url(#glowSoft)" opacity="0"/>
         </svg>
 
         <div class="arc-center">
           <div class="label">ночь</div>
-          <div class="value" id="nightLength">11ч 30м</div>
+          <div class="value" id="nightLength">0м</div>
         </div>
       </div>
     </section>
@@ -440,28 +441,28 @@
     <section class="results-grid">
       <div class="tile">
         <div class="k">середина</div>
-        <div class="v" id="midnightTime">23:30</div>
+        <div class="v" id="midnightTime">00:00</div>
         <div class="s" id="midnightSub">1/2 ночи</div>
       </div>
       <div class="tile highlight">
         <div class="k">тахаджуд</div>
-        <div class="v" id="tahajjudTime">01:25</div>
-        <div class="s" id="tahajjudSub">До Фаджра: 3 ч 50 мин</div>
+        <div class="v" id="tahajjudTime">00:00</div>
+        <div class="s" id="tahajjudSub">До Фаджра: 0 ч 0 мин</div>
       </div>
     </section>
 
     <section class="card breakdown">
       <div class="row">
         <span class="name">Интервал</span>
-        <span class="val" id="intervalText">17:45 → 05:15</span>
+        <span class="val" id="intervalText">— → —</span>
       </div>
       <div class="row">
         <span class="name">Треть ночи</span>
-        <span class="val" id="thirdText">3ч 50м</span>
+        <span class="val" id="thirdText">0м</span>
       </div>
       <div class="row">
         <span class="name">До Фаджра</span>
-        <span class="val" id="toFajrText">3ч 50м</span>
+        <span class="val" id="toFajrText">0м</span>
       </div>
     </section>
   </main>
@@ -530,10 +531,28 @@
       return `M ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${r} ${r} 0 ${largeArc} 1 ${end.x.toFixed(2)} ${end.y.toFixed(2)}`;
     }
 
+    function resetEmptyState() {
+      nightLengthEl.textContent = '0м';
+      midnightTimeEl.textContent = '00:00';
+      tahajjudTimeEl.textContent = '00:00';
+      tahajjudSubEl.textContent = 'До Фаджра: 0 ч 0 мин';
+      intervalTextEl.textContent = '— → —';
+      thirdTextEl.textContent = '0м';
+      toFajrTextEl.textContent = '0м';
+
+      arcNight.setAttribute('opacity', '0');
+      arcTahajjud.setAttribute('opacity', '0');
+      dotMid.setAttribute('opacity', '0');
+      dotTahajjud.setAttribute('opacity', '0');
+    }
+
     function update() {
       const maghrib = parseTime(maghribInput.value);
       const fajr = parseTime(fajrInput.value);
-      if (maghrib === null || fajr === null) return;
+      if (maghrib === null || fajr === null) {
+        resetEmptyState();
+        return;
+      }
 
       let nightMin = fajr - maghrib;
       if (nightMin <= 0) nightMin += 1440;
@@ -556,6 +575,8 @@
 
       arcNight.setAttribute('d', arcPath(160, 152, 132, 0, 1));
       arcTahajjud.setAttribute('d', arcPath(160, 152, 132, 2 / 3, 1));
+      arcNight.setAttribute('opacity', '1');
+      arcTahajjud.setAttribute('opacity', '1');
 
       const pMid = polarPoint(160, 152, 132, 0.5);
       const pTah = polarPoint(160, 152, 132, 2 / 3);
@@ -563,6 +584,8 @@
       dotMid.setAttribute('cy', pMid.y.toFixed(2));
       dotTahajjud.setAttribute('cx', pTah.x.toFixed(2));
       dotTahajjud.setAttribute('cy', pTah.y.toFixed(2));
+      dotMid.setAttribute('opacity', '1');
+      dotTahajjud.setAttribute('opacity', '1');
     }
 
     paletteBtn.addEventListener('click', (e) => {
