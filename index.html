@@ -1,3 +1,7 @@
+Вот итоговый index.html со всеми правками:
+ * слева Фаджр, справа Магриб (в двухколонке с жёстким фиксом input[type="time"] для iOS/Safari, пустые при старте),
+ * обновлённые иконки тем в палитре (полумесяц с искрой, звезда-компас, волна пустыни),
+ * дуга с лёгким свечением на сегментах и точках, подписи Середина ночи и Тахаджуд с временем, карточки результатов и пошаговый расчёт.
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -5,50 +9,65 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Калькулятор ночи</title>
   <style>
-    :root {
-      --bg: #081210;
-      --bg-grad: radial-gradient(circle at 50% -10%, #14362e 0%, #091512 58%, #050c0a 100%);
-      --surface: rgba(16, 36, 31, 0.72);
-      --surface-strong: rgba(20, 44, 38, 0.92);
-      --border: rgba(212, 175, 95, 0.20);
-      --text: #f3efe6;
-      --muted: #9eb3ab;
-      --accent: #e0b96a;
-      --accent-soft: rgba(224, 185, 106, 0.16);
-      --arc-track: rgba(255, 255, 255, 0.11);
-      --arc-night: #529c87;
-      --arc-tahajjud: #e0b96a;
-      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    :root,
+    [data-theme="emerald"] {
+      --bg: #071410;
+      --bg-grad: radial-gradient(circle at 50% 0%, #113026 0%, #071410 68%);
+      --card: rgba(13, 33, 27, 0.88);
+      --card-inner: rgba(7, 20, 16, 0.68);
+      --border: rgba(212, 175, 55, 0.24);
+      --text: #f3f0e6;
+      --muted: #8ea89d;
+      --accent: #38b08a;
+      --accent-soft: rgba(56, 176, 138, 0.18);
+      --gold: #e5be58;
+      --gold-soft: rgba(229, 190, 88, 0.16);
+      --arc-bg: rgba(255, 255, 255, 0.09);
+      --arc-seg1: #236e58;
+      --arc-seg2: #38b08a;
+      --arc-seg3: #e5be58;
+      --star: rgba(243, 240, 230, 0.55);
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
     }
 
     [data-theme="sapphire"] {
-      --bg: #08101c;
-      --bg-grad: radial-gradient(circle at 50% -10%, #152f54 0%, #091322 58%, #050a12 100%);
-      --surface: rgba(15, 31, 54, 0.72);
-      --surface-strong: rgba(19, 39, 68, 0.92);
-      --border: rgba(125, 185, 255, 0.22);
-      --text: #eef4fc;
-      --muted: #98aec9;
-      --accent: #7cc0ff;
-      --accent-soft: rgba(124, 192, 255, 0.16);
-      --arc-track: rgba(255, 255, 255, 0.11);
-      --arc-night: #4982c4;
-      --arc-tahajjud: #7cc0ff;
+      --bg: #06101f;
+      --bg-grad: radial-gradient(circle at 50% 0%, #102a52 0%, #06101f 68%);
+      --card: rgba(11, 27, 50, 0.88);
+      --card-inner: rgba(6, 16, 31, 0.72);
+      --border: rgba(118, 178, 255, 0.26);
+      --text: #eef4ff;
+      --muted: #8ca8cf;
+      --accent: #4f9cff;
+      --accent-soft: rgba(79, 156, 255, 0.18);
+      --gold: #8fd3ff;
+      --gold-soft: rgba(143, 211, 255, 0.16);
+      --arc-bg: rgba(255, 255, 255, 0.09);
+      --arc-seg1: #24579a;
+      --arc-seg2: #4f9cff;
+      --arc-seg3: #9be0ff;
+      --star: rgba(220, 238, 255, 0.6);
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.48);
     }
 
     [data-theme="desert"] {
-      --bg: #140f0b;
-      --bg-grad: radial-gradient(circle at 50% -10%, #3d2919 0%, #18120d 58%, #0c0907 100%);
-      --surface: rgba(38, 28, 20, 0.74);
-      --surface-strong: rgba(49, 36, 26, 0.94);
-      --border: rgba(235, 168, 110, 0.22);
-      --text: #f8f0e8;
-      --muted: #c2ae9b;
-      --accent: #f0a868;
-      --accent-soft: rgba(240, 168, 104, 0.17);
-      --arc-track: rgba(255, 255, 255, 0.11);
-      --arc-night: #a86b43;
-      --arc-tahajjud: #f0a868;
+      --bg: #140f0c;
+      --bg-grad: radial-gradient(circle at 50% 0%, #2e2017 0%, #140f0c 68%);
+      --card: rgba(34, 24, 18, 0.9);
+      --card-inner: rgba(18, 13, 10, 0.72);
+      --border: rgba(219, 166, 107, 0.26);
+      --text: #f7efe6;
+      --muted: #b59d88;
+      --accent: #d99b66;
+      --accent-soft: rgba(217, 155, 102, 0.18);
+      --gold: #f0c27b;
+      --gold-soft: rgba(240, 194, 123, 0.16);
+      --arc-bg: rgba(255, 245, 230, 0.09);
+      --arc-seg1: #7a5438;
+      --arc-seg2: #c98852;
+      --arc-seg3: #f0c27b;
+      --star: rgba(255, 235, 205, 0.55);
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
     }
 
     * {
@@ -63,100 +82,146 @@
       background: var(--bg);
       background-image: var(--bg-grad);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
-      -webkit-font-smoothing: antialiased;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      padding: calc(16px + env(safe-area-inset-top)) 14px calc(36px + env(safe-area-inset-bottom));
     }
 
     .app {
-      max-width: 460px;
-      margin: 0 auto;
-      padding: calc(18px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom));
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      width: 100%;
+      max-width: 440px;
       position: relative;
-      padding: 2px 2px;
     }
 
-    .brand {
-      font-size: 16px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
+    .hero {
+      position: relative;
+      text-align: center;
+      padding: 6px 44px 18px;
+      margin-bottom: 4px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--gold);
+      background: var(--card);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 23px;
+      line-height: 1.22;
+      font-weight: 750;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-sub {
+      margin: 8px auto 0;
+      max-width: 310px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .palette-wrap {
+      position: absolute;
+      top: 4px;
+      right: 0;
     }
 
     .palette-btn {
       width: 38px;
       height: 38px;
-      border-radius: 999px;
+      border-radius: 12px;
       border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      display: grid;
-      place-items: center;
+      background: var(--card);
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      backdrop-filter: blur(12px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
       transition: transform 0.15s ease, border-color 0.2s ease;
     }
 
     .palette-btn:active {
-      transform: scale(0.95);
+      transform: scale(0.94);
     }
 
     .palette-popover {
       position: absolute;
       top: 46px;
       right: 0;
-      z-index: 30;
-      display: none;
-      gap: 10px;
-      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
       border-radius: 999px;
-      background: var(--surface-strong);
+      background: var(--card);
       border: 1px solid var(--border);
       box-shadow: var(--shadow);
-      backdrop-filter: blur(18px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px) scale(0.96);
+      transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+      z-index: 20;
     }
 
     .palette-popover.open {
-      display: flex;
-      align-items: center;
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
     }
 
-    .eclipse-swatch {
-      width: 46px;
-      height: 30px;
-      padding: 0;
-      border: 1.5px solid transparent;
+    .theme-emblem {
+      width: 34px;
+      height: 34px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.04);
-      display: grid;
-      place-items: center;
+      border: 1.5px solid var(--border);
+      background: var(--card-inner);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      padding: 0;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .eclipse-swatch:active {
-      transform: scale(0.94);
+    .theme-emblem:active {
+      transform: scale(0.9);
     }
 
-    .eclipse-swatch.active {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-soft);
+    .theme-emblem.active {
+      border-color: #ffffff;
+      box-shadow: 0 0 0 2px var(--gold-soft);
     }
+
+    .theme-emblem[data-set-theme="emerald"] { color: #e5be58; }
+    .theme-emblem[data-set-theme="sapphire"] { color: #8fd3ff; }
+    .theme-emblem[data-set-theme="desert"] { color: #f0c27b; }
 
     .card {
-      background: var(--surface);
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 14px;
-      backdrop-filter: blur(14px);
+      padding: 16px;
       box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
 
     .inputs-grid {
@@ -166,457 +231,561 @@
     }
 
     .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
       min-width: 0;
     }
 
-    .field label {
-      font-size: 12px;
+    label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 500;
       color: var(--muted);
-      padding-left: 2px;
+      margin-bottom: 6px;
     }
 
+    /* Hard fix for iOS Safari / mobile time inputs */
     .time-box {
-      position: relative;
       width: 100%;
+      max-width: 100%;
       min-width: 0;
-      height: 48px;
       overflow: hidden;
       border-radius: 14px;
       border: 1px solid var(--border);
-      background: rgba(0, 0, 0, 0.24);
-      display: flex;
-      align-items: center;
+      background: var(--card-inner);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .time-box input[type="time"] {
+    .time-box:focus-within {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px var(--gold-soft);
+    }
+
+    input[type="time"] {
       -webkit-appearance: none;
       appearance: none;
+      display: block;
       width: 100%;
+      max-width: 100%;
       min-width: 0;
-      height: 100%;
-      padding: 0 12px;
+      height: 48px;
+      line-height: 48px;
       margin: 0;
+      padding: 0 12px;
       border: 0;
+      border-radius: 0;
       background: transparent;
       color: var(--text);
-      color-scheme: dark;
-      font-size: 18px;
+      font-family: inherit;
+      font-size: 17px;
       font-weight: 600;
-      line-height: 1;
-      text-align: left;
       font-variant-numeric: tabular-nums;
+      text-align: left;
       outline: none;
-      display: flex;
-      align-items: center;
+      color-scheme: dark;
     }
 
-    .time-box input[type="time"]::-webkit-datetime-edit,
-    .time-box input[type="time"]::-webkit-datetime-edit-fields-wrapper {
-      display: flex;
-      align-items: center;
+    input[type="time"]::-webkit-date-and-time-value {
+      text-align: left;
+      margin: 0;
       padding: 0;
     }
 
-    .time-box input[type="time"]::-webkit-calendar-picker-indicator {
-      opacity: 0.65;
-      margin-left: auto;
-      padding: 0;
+    .input-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      min-height: 28px;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .clear-btn {
+      display: none;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .clear-btn.visible {
+      display: inline-block;
     }
 
     .arc-card {
-      padding: 16px 14px 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .arc-wrap {
+      padding: 16px 12px 14px;
       position: relative;
-      width: 100%;
-      max-width: 340px;
+      overflow: hidden;
     }
 
-    .arc-wrap svg {
+    .arc-svg {
       width: 100%;
       height: auto;
       display: block;
       overflow: visible;
     }
 
-    .arc-center {
-      position: absolute;
-      inset: 28% 0 0 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
+    .svg-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      fill: var(--muted);
+      text-anchor: middle;
     }
 
-    .arc-center .label {
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
+    .svg-label-accent { fill: var(--accent); }
+    .svg-label-gold { fill: var(--gold); }
 
-    .arc-center .value {
-      margin-top: 2px;
-      font-size: 28px;
+    .svg-time {
+      font-size: 13px;
       font-weight: 700;
+      fill: var(--text);
+      text-anchor: middle;
       font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
     }
 
-    .results-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+    .svg-time-accent { fill: var(--accent); }
+    .svg-time-gold { fill: var(--gold); }
+
+    .svg-center-caption {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      fill: var(--muted);
+      text-anchor: middle;
+      text-transform: uppercase;
+    }
+
+    .svg-center-value {
+      font-size: 22px;
+      font-weight: 750;
+      fill: var(--text);
+      text-anchor: middle;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .results {
+      display: none;
+      flex-direction: column;
       gap: 10px;
+      margin-top: 8px;
+    }
+
+    .results.visible {
+      display: flex;
     }
 
     .tile {
-      background: var(--surface);
+      background: var(--card-inner);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 14px;
-      backdrop-filter: blur(14px);
+      border-radius: 16px;
+      padding: 13px 14px;
+      text-align: center;
     }
 
-    .tile.highlight {
-      border-color: color-mix(in srgb, var(--accent) 55%, transparent);
-      background: linear-gradient(180deg, var(--accent-soft), rgba(0, 0, 0, 0.14));
+    .tile-gold {
+      background: var(--gold-soft);
+      border-color: rgba(229, 190, 88, 0.35);
     }
 
-    .tile .k {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .tile .v {
-      margin-top: 6px;
-      font-size: 26px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
-    }
-
-    .tile .s {
-      margin-top: 4px;
-      font-size: 12px;
-      color: var(--accent);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .breakdown {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      gap: 12px;
-    }
-
-    .row .name {
-      color: var(--muted);
-    }
-
-    .row .val {
+    .tile-title {
+      font-size: 11px;
       font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .tile-gold .tile-title { color: var(--gold); }
+
+    .tile-value {
+      font-size: 22px;
+      font-weight: 750;
+      color: var(--text);
       font-variant-numeric: tabular-nums;
-      text-align: right;
+    }
+
+    .tile-accent .tile-value { color: var(--accent); }
+    .tile-gold .tile-value { color: var(--gold); }
+
+    .tile-sub {
+      margin-top: 4px;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tile-sub strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .steps {
+      display: none;
+      margin: 12px 2px 0;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .steps.visible {
+      display: block;
+    }
+
+    .steps ol {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .steps li {
+      margin-bottom: 4px;
+    }
+
+    .steps li:last-child {
+      margin-bottom: 0;
+    }
+
+    .steps strong {
+      color: var(--text);
+      font-weight: 600;
     }
   </style>
 </head>
-<body data-theme="emerald">
+<body>
   <main class="app">
-    <header class="topbar">
-      <div class="brand">Калькулятор ночи</div>
-      <button class="palette-btn" id="paletteBtn" type="button" aria-label="Выбрать тему" aria-expanded="false">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M13.5 2C7.7 2 3 6.5 3 12c0 5.5 4.7 10 10.5 10 1.4 0 2.5-1.1 2.5-2.5 0-.6-.2-1.2-.6-1.6-.4-.5-.6-1-.6-1.6 0-1.4 1.1-2.5 2.5-2.5H19c2.2 0 3-1.8 3-3.8C22 5.6 18.2 2 13.5 2Z"/>
-          <circle cx="8" cy="11.5" r="1.2" fill="currentColor" stroke="none"/>
-          <circle cx="11.5" cy="7.5" r="1.2" fill="currentColor" stroke="none"/>
-          <circle cx="16.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/>
-        </svg>
-      </button>
+    <header class="hero">
+      <div class="palette-wrap">
+        <button class="palette-btn" id="paletteBtn" type="button" aria-label="Выбрать цвет">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8Z"/>
+            <circle cx="13.5" cy="6.5" r=".6" fill="currentColor"/>
+            <circle cx="17.5" cy="10.5" r=".6" fill="currentColor"/>
+            <circle cx="6.5" cy="12.5" r=".6" fill="currentColor"/>
+            <circle cx="8.5" cy="7.5" r=".6" fill="currentColor"/>
+          </svg>
+        </button>
 
-      <div class="palette-popover" id="palettePopover" role="menu">
-        <button class="eclipse-swatch active" data-theme="emerald" type="button" aria-label="Изумруд и золото">
-          <svg width="34" height="20" viewBox="0 0 34 20" aria-hidden="true">
-            <circle cx="13" cy="10" r="7.5" fill="#529c87"/>
-            <circle cx="22.5" cy="10" r="7.5" fill="#e0b96a" stroke="#0b1915" stroke-width="2"/>
-          </svg>
-        </button>
-        <button class="eclipse-swatch" data-theme="sapphire" type="button" aria-label="Голубой сапфир">
-          <svg width="34" height="20" viewBox="0 0 34 20" aria-hidden="true">
-            <circle cx="13" cy="10" r="7.5" fill="#4982c4"/>
-            <circle cx="22.5" cy="10" r="7.5" fill="#7cc0ff" stroke="#0a1524" stroke-width="2"/>
-          </svg>
-        </button>
-        <button class="eclipse-swatch" data-theme="desert" type="button" aria-label="Ночная пустыня">
-          <svg width="34" height="20" viewBox="0 0 34 20" aria-hidden="true">
-            <circle cx="13" cy="10" r="7.5" fill="#a86b43"/>
-            <circle cx="22.5" cy="10" r="7.5" fill="#f0a868" stroke="#18110c" stroke-width="2"/>
-          </svg>
-        </button>
+        <div class="palette-popover" id="palettePopover" role="menu">
+          <button class="theme-emblem" data-set-theme="emerald" type="button" aria-label="Изумруд и золото">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10Z" fill="currentColor"/>
+              <circle cx="18.5" cy="5.5" r="1.5" fill="#38b08a"/>
+            </svg>
+          </button>
+          <button class="theme-emblem" data-set-theme="sapphire" type="button" aria-label="Голубой сапфир">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2.5 14.6 9.4 21.5 12l-6.9 2.6L12 21.5l-2.6-6.9L2.5 12l6.9-2.6L12 2.5Z" fill="currentColor"/>
+            </svg>
+          </button>
+          <button class="theme-emblem" data-set-theme="desert" type="button" aria-label="Ночная пустыня">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M2.5 14.5c2.5-3 5-3 7.5 0s5 3 7.5 0 2.5-2 4-3"/>
+              <path d="M5.5 18.5c2-2 4-2 6 0s4 2 6 0"/>
+            </svg>
+          </button>
+        </div>
       </div>
+
+      <div class="hero-badge">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
+        </svg>
+        <span>Ночной расчёт</span>
+      </div>
+      <h1>Калькулятор середины и последней трети ночи</h1>
+      <p class="hero-sub">Выберите время Фаджра и Магриба — расчёт обновится автоматически.</p>
     </header>
 
     <section class="card">
       <div class="inputs-grid">
-        <div class="field">
-          <label for="maghrib">Магриб</label>
-          <div class="time-box">
-            <input id="maghrib" type="time" step="60" />
-          </div>
-        </div>
         <div class="field">
           <label for="fajr">Фаджр</label>
           <div class="time-box">
             <input id="fajr" type="time" step="60" />
           </div>
         </div>
+        <div class="field">
+          <label for="maghrib">Магриб</label>
+          <div class="time-box">
+            <input id="maghrib" type="time" step="60" />
+          </div>
+        </div>
+      </div>
+      <div class="input-footer">
+        <span class="hint" id="hintText">Укажите оба времени</span>
+        <button class="clear-btn" id="clearBtn" type="button">Очистить</button>
       </div>
     </section>
 
     <section class="card arc-card">
-      <div class="arc-wrap">
-        <svg viewBox="0 0 320 176" aria-hidden="true">
-          <defs>
-            <filter id="glowSoft" x="-40%" y="-40%" width="180%" height="180%">
-              <feGaussianBlur stdDeviation="3.2" result="blur"/>
-              <feMerge>
-                <feMergeNode in="blur"/>
-                <feMergeNode in="SourceGraphic"/>
-              </feMerge>
-            </filter>
-          </defs>
+      <svg class="arc-svg" viewBox="0 0 360 218" xmlns="http://www.w3.org/2000/svg" aria-label="Дуга ночи">
+        <defs>
+          <filter id="glowArc" x="-35%" y="-35%" width="170%" height="170%">
+            <feGaussianBlur stdDeviation="3.4" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+          <filter id="glowDot" x="-80%" y="-80%" width="260%" height="260%">
+            <feGaussianBlur stdDeviation="4" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
 
-          <path
-            d="M 28 152 A 132 132 0 0 1 292 152"
-            fill="none"
-            stroke="var(--arc-track)"
-            stroke-width="10"
-            stroke-linecap="round"
-          />
-          <path
-            id="arcNight"
-            d="M 28 152 A 132 132 0 0 1 292 152"
-            fill="none"
-            stroke="var(--arc-night)"
-            stroke-width="10"
-            stroke-linecap="round"
-            opacity="0"
-          />
-          <path
-            id="arcTahajjud"
-            d="M 28 152 A 132 132 0 0 1 292 152"
-            fill="none"
-            stroke="var(--arc-tahajjud)"
-            stroke-width="10"
-            stroke-linecap="round"
-            filter="url(#glowSoft)"
-            opacity="0"
-          />
+        <circle cx="48" cy="46" r="1.2" fill="var(--star)" opacity="0.55"/>
+        <circle cx="96" cy="24" r="1" fill="var(--star)" opacity="0.4"/>
+        <circle cx="268" cy="28" r="1.3" fill="var(--star)" opacity="0.5"/>
+        <circle cx="314" cy="52" r="1" fill="var(--star)" opacity="0.45"/>
+        <circle cx="138" cy="118" r="1" fill="var(--star)" opacity="0.35"/>
+        <circle cx="222" cy="114" r="1.1" fill="var(--star)" opacity="0.38"/>
+        <circle cx="180" cy="100" r="1" fill="var(--star)" opacity="0.28"/>
 
-          <circle id="dotMid" cx="160" cy="20" r="5" fill="var(--text)" filter="url(#glowSoft)" opacity="0"/>
-          <circle id="dotTahajjud" cx="247" cy="54" r="5.5" fill="var(--accent)" filter="url(#glowSoft)" opacity="0"/>
-        </svg>
+        <path d="M 60 172 A 120 120 0 0 1 300 172"
+              fill="none" stroke="var(--arc-bg)" stroke-width="14" stroke-linecap="round"/>
 
-        <div class="arc-center">
-          <div class="label">ночь</div>
-          <div class="value" id="nightLength">0м</div>
+        <path id="seg1" d="M 60 172 A 120 120 0 0 1 120 68.08"
+              fill="none" stroke="var(--arc-seg1)" stroke-width="11" stroke-linecap="round" opacity="0.35"/>
+
+        <path id="seg2" d="M 120 68.08 A 120 120 0 0 1 240 68.08"
+              fill="none" stroke="var(--arc-seg2)" stroke-width="11" stroke-linecap="round" opacity="0.35"/>
+
+        <path id="seg3" d="M 240 68.08 A 120 120 0 0 1 300 172"
+              fill="none" stroke="var(--arc-seg3)" stroke-width="12" stroke-linecap="round" filter="url(#glowArc)" opacity="0.35"/>
+
+        <text class="svg-label svg-label-accent" x="180" y="21">Середина ночи</text>
+        <text class="svg-time svg-time-accent" id="arcMidTime" x="180" y="38">--:--</text>
+        <circle cx="180" cy="52" r="5.5" fill="var(--bg)" stroke="var(--accent)" stroke-width="3" filter="url(#glowDot)"/>
+
+        <text class="svg-label svg-label-gold" x="292" y="45">Тахаджуд</text>
+        <text class="svg-time svg-time-gold" id="arcTahTime" x="292" y="62">--:--</text>
+        <line x1="245" y1="66" x2="262" y2="57" stroke="var(--gold)" stroke-width="1.2" opacity="0.6"/>
+        <circle cx="240" cy="68.08" r="5.5" fill="var(--bg)" stroke="var(--gold)" stroke-width="3" filter="url(#glowDot)"/>
+
+        <circle cx="60" cy="172" r="4.5" fill="var(--arc-seg1)"/>
+        <text class="svg-label" x="60" y="194">Магриб</text>
+        <text class="svg-time" id="arcMaghrib" x="60" y="210">--:--</text>
+
+        <circle cx="300" cy="172" r="4.5" fill="var(--gold)" filter="url(#glowDot)"/>
+        <text class="svg-label" x="300" y="194">Фаджр</text>
+        <text class="svg-time" id="arcFajr" x="300" y="210">--:--</text>
+
+        <text class="svg-center-caption" x="180" y="138">Длина ночи</text>
+        <text class="svg-center-value" id="arcDuration" x="180" y="164">—</text>
+      </svg>
+
+      <div class="results" id="results">
+        <div class="tile">
+          <div class="tile-title">Длина ночи</div>
+          <div class="tile-value" id="resDuration">—</div>
+          <div class="tile-sub">Интервал: <strong id="resInterval">—</strong></div>
+        </div>
+        <div class="tile tile-accent">
+          <div class="tile-title">Середина ночи</div>
+          <div class="tile-value" id="resMid">—</div>
+        </div>
+        <div class="tile tile-gold">
+          <div class="tile-title">Тахаджуд (последняя треть ночи)</div>
+          <div class="tile-value" id="resTah">—</div>
+          <div class="tile-sub">До Фаджра: <strong id="resToFajr">—</strong></div>
         </div>
       </div>
-    </section>
 
-    <section class="results-grid">
-      <div class="tile">
-        <div class="k">середина</div>
-        <div class="v" id="midnightTime">00:00</div>
-        <div class="s" id="midnightSub">1/2 ночи</div>
-      </div>
-      <div class="tile highlight">
-        <div class="k">тахаджуд</div>
-        <div class="v" id="tahajjudTime">00:00</div>
-        <div class="s" id="tahajjudSub">До Фаджра: 0 ч 0 мин</div>
-      </div>
-    </section>
-
-    <section class="card breakdown">
-      <div class="row">
-        <span class="name">Интервал</span>
-        <span class="val" id="intervalText">— → —</span>
-      </div>
-      <div class="row">
-        <span class="name">Треть ночи</span>
-        <span class="val" id="thirdText">0м</span>
-      </div>
-      <div class="row">
-        <span class="name">До Фаджра</span>
-        <span class="val" id="toFajrText">0м</span>
+      <div class="steps" id="steps">
+        <ol id="stepsList"></ol>
       </div>
     </section>
   </main>
 
   <script>
-    const maghribInput = document.getElementById('maghrib');
-    const fajrInput = document.getElementById('fajr');
-    const paletteBtn = document.getElementById('paletteBtn');
-    const palettePopover = document.getElementById('palettePopover');
-    const swatches = document.querySelectorAll('.eclipse-swatch');
+    (function () {
+      const root = document.documentElement;
+      const paletteBtn = document.getElementById("paletteBtn");
+      const palettePopover = document.getElementById("palettePopover");
+      const emblems = document.querySelectorAll(".theme-emblem");
 
-    const arcNight = document.getElementById('arcNight');
-    const arcTahajjud = document.getElementById('arcTahajjud');
-    const dotMid = document.getElementById('dotMid');
-    const dotTahajjud = document.getElementById('dotTahajjud');
+      const fajrInput = document.getElementById("fajr");
+      const maghribInput = document.getElementById("maghrib");
+      const hintText = document.getElementById("hintText");
+      const clearBtn = document.getElementById("clearBtn");
 
-    const nightLengthEl = document.getElementById('nightLength');
-    const midnightTimeEl = document.getElementById('midnightTime');
-    const tahajjudTimeEl = document.getElementById('tahajjudTime');
-    const tahajjudSubEl = document.getElementById('tahajjudSub');
-    const intervalTextEl = document.getElementById('intervalText');
-    const thirdTextEl = document.getElementById('thirdText');
-    const toFajrTextEl = document.getElementById('toFajrText');
+      const seg1 = document.getElementById("seg1");
+      const seg2 = document.getElementById("seg2");
+      const seg3 = document.getElementById("seg3");
 
-    function parseTime(str) {
-      if (!str || !str.includes(':')) return null;
-      const [h, m] = str.split(':').map(Number);
-      if (Number.isNaN(h) || Number.isNaN(m) || h < 0 || h > 23 || m < 0 || m > 59) return null;
-      return h * 60 + m;
-    }
+      const arcMaghrib = document.getElementById("arcMaghrib");
+      const arcFajr = document.getElementById("arcFajr");
+      const arcMidTime = document.getElementById("arcMidTime");
+      const arcTahTime = document.getElementById("arcTahTime");
+      const arcDuration = document.getElementById("arcDuration");
 
-    function formatHM(totalMin) {
-      const norm = ((Math.round(totalMin) % 1440) + 1440) % 1440;
-      const h = String(Math.floor(norm / 60)).padStart(2, '0');
-      const m = String(norm % 60).padStart(2, '0');
-      return `${h}:${m}`;
-    }
+      const results = document.getElementById("results");
+      const resDuration = document.getElementById("resDuration");
+      const resInterval = document.getElementById("resInterval");
+      const resMid = document.getElementById("resMid");
+      const resTah = document.getElementById("resTah");
+      const resToFajr = document.getElementById("resToFajr");
 
-    function formatDurationCompact(minutes) {
-      const total = Math.max(0, Math.round(minutes));
-      const h = Math.floor(total / 60);
-      const m = total % 60;
-      if (h === 0) return `${m}м`;
-      return `${h}ч ${m}м`;
-    }
+      const steps = document.getElementById("steps");
+      const stepsList = document.getElementById("stepsList");
 
-    function formatUntilFajr(minutes) {
-      const total = Math.max(0, Math.round(minutes));
-      const h = Math.floor(total / 60);
-      const m = total % 60;
-      return `До Фаджра: ${h} ч ${m} мин`;
-    }
-
-    function polarPoint(cx, cy, r, t) {
-      const angle = Math.PI * (1 - Math.max(0, Math.min(1, t)));
-      return {
-        x: cx + r * Math.cos(angle),
-        y: cy - r * Math.sin(angle)
-      };
-    }
-
-    function arcPath(cx, cy, r, t0, t1) {
-      const start = polarPoint(cx, cy, r, t0);
-      const end = polarPoint(cx, cy, r, t1);
-      const largeArc = Math.abs(t1 - t0) > 0.5 ? 1 : 0;
-      return `M ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${r} ${r} 0 ${largeArc} 1 ${end.x.toFixed(2)} ${end.y.toFixed(2)}`;
-    }
-
-    function resetEmptyState() {
-      nightLengthEl.textContent = '0м';
-      midnightTimeEl.textContent = '00:00';
-      tahajjudTimeEl.textContent = '00:00';
-      tahajjudSubEl.textContent = 'До Фаджра: 0 ч 0 мин';
-      intervalTextEl.textContent = '— → —';
-      thirdTextEl.textContent = '0м';
-      toFajrTextEl.textContent = '0м';
-
-      arcNight.setAttribute('opacity', '0');
-      arcTahajjud.setAttribute('opacity', '0');
-      dotMid.setAttribute('opacity', '0');
-      dotTahajjud.setAttribute('opacity', '0');
-    }
-
-    function update() {
-      const maghrib = parseTime(maghribInput.value);
-      const fajr = parseTime(fajrInput.value);
-      if (maghrib === null || fajr === null) {
-        resetEmptyState();
-        return;
+      function applyTheme(theme) {
+        const valid = ["emerald", "sapphire", "desert"].includes(theme) ? theme : "emerald";
+        root.setAttribute("data-theme", valid);
+        emblems.forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.setTheme === valid);
+        });
+        try {
+          localStorage.setItem("night_calc_theme", valid);
+        } catch (e) {}
       }
 
-      let nightMin = fajr - maghrib;
-      if (nightMin <= 0) nightMin += 1440;
+      let savedTheme = "emerald";
+      try {
+        savedTheme = localStorage.getItem("night_calc_theme") || "emerald";
+      } catch (e) {}
+      applyTheme(savedTheme);
 
-      const halfNight = nightMin / 2;
-      const thirdNight = nightMin / 3;
-      const midnight = maghrib + halfNight;
-      const tahajjud = maghrib + (nightMin * 2) / 3;
-
-      const thirdCompact = formatDurationCompact(thirdNight);
-
-      nightLengthEl.textContent = formatDurationCompact(nightMin);
-      midnightTimeEl.textContent = formatHM(midnight);
-      tahajjudTimeEl.textContent = formatHM(tahajjud);
-
-      tahajjudSubEl.textContent = formatUntilFajr(thirdNight);
-      intervalTextEl.textContent = `${formatHM(maghrib)} → ${formatHM(fajr)}`;
-      thirdTextEl.textContent = thirdCompact;
-      toFajrTextEl.textContent = thirdCompact;
-
-      arcNight.setAttribute('d', arcPath(160, 152, 132, 0, 1));
-      arcTahajjud.setAttribute('d', arcPath(160, 152, 132, 2 / 3, 1));
-      arcNight.setAttribute('opacity', '1');
-      arcTahajjud.setAttribute('opacity', '1');
-
-      const pMid = polarPoint(160, 152, 132, 0.5);
-      const pTah = polarPoint(160, 152, 132, 2 / 3);
-      dotMid.setAttribute('cx', pMid.x.toFixed(2));
-      dotMid.setAttribute('cy', pMid.y.toFixed(2));
-      dotTahajjud.setAttribute('cx', pTah.x.toFixed(2));
-      dotTahajjud.setAttribute('cy', pTah.y.toFixed(2));
-      dotMid.setAttribute('opacity', '1');
-      dotTahajjud.setAttribute('opacity', '1');
-    }
-
-    paletteBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const open = palettePopover.classList.toggle('open');
-      paletteBtn.setAttribute('aria-expanded', String(open));
-    });
-
-    document.addEventListener('click', (e) => {
-      if (!palettePopover.contains(e.target) && e.target !== paletteBtn) {
-        palettePopover.classList.remove('open');
-        paletteBtn.setAttribute('aria-expanded', 'false');
-      }
-    });
-
-    swatches.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const theme = btn.dataset.theme;
-        document.body.dataset.theme = theme;
-        swatches.forEach((b) => b.classList.toggle('active', b === btn));
-        palettePopover.classList.remove('open');
-        paletteBtn.setAttribute('aria-expanded', 'false');
+      paletteBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        palettePopover.classList.toggle("open");
       });
-    });
 
-    maghribInput.addEventListener('input', update);
-    maghribInput.addEventListener('change', update);
-    fajrInput.addEventListener('input', update);
-    fajrInput.addEventListener('change', update);
+      emblems.forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          applyTheme(btn.dataset.setTheme);
+          palettePopover.classList.remove("open");
+        });
+      });
 
-    update();
+      document.addEventListener("click", () => {
+        palettePopover.classList.remove("open");
+      });
+
+      function parseTime(str) {
+        if (!str) return null;
+        const clean = String(str).trim().replace(".", ":");
+        const match = clean.match(/^(\d{1,2}):(\d{2})/);
+        if (!match) return null;
+        const h = Number(match[1]);
+        const m = Number(match[2]);
+        if (h < 0 || h > 23 || m < 0 || m > 59) return null;
+        return h * 60 + m;
+      }
+
+      function formatClock(totalMinutes) {
+        const norm = ((Math.round(totalMinutes) % 1440) + 1440) % 1440;
+        const h = Math.floor(norm / 60);
+        const m = norm % 60;
+        return String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0");
+      }
+
+      function formatDuration(mins) {
+        const r = Math.round(mins);
+        const h = Math.floor(r / 60);
+        const m = r % 60;
+        if (h === 0) return m + " мин";
+        return h + " ч " + m + " мин";
+      }
+
+      function update() {
+        const fVal = fajrInput.value;
+        const mVal = maghribInput.value;
+        clearBtn.classList.toggle("visible", Boolean(fVal || mVal));
+
+        const fajr = parseTime(fVal);
+        const maghrib = parseTime(mVal);
+
+        arcFajr.textContent = fajr !== null ? formatClock(fajr) : "--:--";
+        arcMaghrib.textContent = maghrib !== null ? formatClock(maghrib) : "--:--";
+
+        if (fajr === null || maghrib === null) {
+          hintText.textContent =
+            fajr === null && maghrib === null
+              ? "Укажите оба времени"
+              : fajr === null
+                ? "Осталось указать Фаджр"
+                : "Осталось указать Магриб";
+          seg1.style.opacity = "0.35";
+          seg2.style.opacity = "0.35";
+          seg3.style.opacity = "0.35";
+          arcMidTime.textContent = "--:--";
+          arcTahTime.textContent = "--:--";
+          arcDuration.textContent = "—";
+          results.classList.remove("visible");
+          steps.classList.remove("visible");
+          return;
+        }
+
+        hintText.textContent = "";
+
+        let nightLen = fajr - maghrib;
+        if (nightLen <= 0) nightLen += 1440;
+
+        const halfLen = nightLen / 2;
+        const thirdLen = nightLen / 3;
+
+        const magStr = formatClock(maghrib);
+        const fajStr = formatClock(fajr);
+        const midStr = formatClock(maghrib + halfLen);
+        const tahStr = formatClock(maghrib + (nightLen - thirdLen));
+        const durStr = formatDuration(nightLen);
+        const toFajrStr = formatDuration(thirdLen);
+
+        seg1.style.opacity = "1";
+        seg2.style.opacity = "1";
+        seg3.style.opacity = "1";
+
+        arcMidTime.textContent = midStr;
+        arcTahTime.textContent = tahStr;
+        arcDuration.textContent = durStr;
+
+        resDuration.textContent = durStr;
+        resInterval.textContent = `${magStr} → ${fajStr}`;
+        resMid.textContent = midStr;
+        resTah.textContent = tahStr;
+        resToFajr.textContent = toFajrStr;
+
+        stepsList.innerHTML =
+          `<li><strong>Длина ночи:</strong> ${durStr} (${nightLen} мин).</li>` +
+          `<li><strong>Середина ночи:</strong> ${magStr} + ${formatDuration(halfLen)} = <strong>${midStr}</strong>.</li>` +
+          `<li><strong>Тахаджуд:</strong> ${fajStr} − ${toFajrStr} = <strong>${tahStr}</strong> (до Фаджра: ${toFajrStr}).</li>`;
+
+        results.classList.add("visible");
+        steps.classList.add("visible");
+      }
+
+      [fajrInput, maghribInput].forEach((el) => {
+        el.addEventListener("input", update);
+        el.addEventListener("change", update);
+      });
+
+      clearBtn.addEventListener("click", () => {
+        fajrInput.value = "";
+        maghribInput.value = "";
+        update();
+      });
+
+      update();
+    })();
   </script>
 </body>
 </html>
+
